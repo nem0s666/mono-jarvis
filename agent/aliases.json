@@ -1,0 +1,125 @@
+{
+  "comment": "Маппинг алиасов (синонимов) на реальные инструменты. Формат: инструмент → группа → алиасы",
+  
+  "open_application": {
+    "explorer": [
+      "open_file_explorer",
+      "open_explorer",
+      "openexplorer",
+      "explorer_open",
+      "exploreropen"
+    ],
+    "блокнот": [
+      "open_notebook",
+      "open_notepad",
+      "opennotebook",
+      "notepad_open",
+      "notepadopen"
+    ],
+    "default": [
+      "open_editor",
+      "openeditor",
+      "editor_open",
+      "text_editor",
+      "open_new_file",
+      "opennewfile",
+      "create_file",
+      "createfile",
+      "new_file",
+      "open_app",
+      "openapp",
+      "launch_app",
+      "launchapp",
+      "run_app",
+      "runapp",
+      "start_app",
+      "startapp",
+      "open_program",
+      "openprogram",
+      "run_program",
+      "runprogram",
+      "execute_program"
+    ]
+  },
+  
+  "input_action": {
+    "type_hello": [
+      "say_hello",
+      "sayhello",
+      "write_text",
+      "writetext",
+      "type_text",
+      "typetext",
+      "send_keys",
+      "sendkeys",
+      "type",
+      "input",
+      "keyboard_input"
+    ],
+    "type_default": [
+      "write_to_notebook",
+      "writetonotebook",
+      "write_to_file",
+      "writetofile",
+      "write_to_notepad",
+      "writetonotepad",
+      "type_in_file",
+      "typeinfile"
+    ]
+  },
+  
+  "close_window": {
+    "блокнот": [
+      "close_notebook",
+      "closenotebook",
+      "close_notepad",
+      "closenotepad",
+      "notepad_close"
+    ],
+    "chrome": [
+      "close_chrome",
+      "closechrome",
+      "close_browser",
+      "closebrowser",
+      "browser_close"
+    ],
+    "проводник": [
+      "close_explorer",
+      "closeexplorer",
+      "explorer_close",
+      "close_window_explorer"
+    ]
+  },
+  
+  "restore_window": {
+    "проводник": [
+      "expand_explore_window"
+    ]
+  },
+  
+  "save_dialog": {
+    "save": [
+      "save",
+      "save_file",
+      "savefile",
+      "save_document",
+      "savedocument",
+      "write_to_disk"
+    ]
+  },
+
+  "clear_recycle_bin": {
+    "default": [
+      "очистить корзину",
+      "очисти корзину",
+      "очистка корзины",
+      "clear_recycle_bin",
+      "clean_recycle_bin",
+      "empty_recycle_bin",
+      "clear bin",
+      "empty bin",
+      "удалить файлы из корзины",
+      "удали корзину"
+    ]
+  }
+}

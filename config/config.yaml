@@ -1,0 +1,157 @@
+# MONO Jarvis v3.0 - Configuration
+# ==================================
+
+assistant:
+  name: "MONO"
+  version: "3.0.0"
+  language: "ru"
+  timezone: "Europe/Moscow"
+
+# Wake Word
+wake_word:
+  enabled: true  # Включить wake word для активации
+  keywords: ["моно", "мона", "джарвис", "помощник"]
+  sensitivity: 0.7
+
+# Audio (STT/TTS)
+audio:
+  stt:
+    engine: "vosk"
+    model_path: "model"
+    sample_rate: 16000
+    silence_timeout: 1.5
+  tts:
+    primary: "edge-tts"
+    fallback: "pyttsx3"
+    rate: 165
+    volume: 100
+    voice:
+      ru: "ru-RU-SvetlanaNeural"
+
+# LLM / AI Agent
+llm:
+  primary_model: "qwen2.5-coder:3b"   # 3B модель - быстрая (3-5 сек) ✅
+  backup_model: "qwen2.5-coder:7b"    # 7B модель - для сложных задач ✅
+  heavy_model: "qwen2.5-coder:14b"    # Только для сложных задач
+  base_url: "http://127.0.0.1:11434/v1"
+  api_key: "ollama"
+  max_tokens: 1024
+  temperature: 0.7
+  timeout: 120
+
+# Agent / Tool Calling
+agent:
+  enabled: true
+  planning: true
+  max_steps: 10
+  timeout_per_step: 30
+  require_confirmation: true  # ✅ Требовать подтверждение опасных команд
+  
+  # Черный список (требует подтверждения)
+  dangerous_commands:
+    - "rm -rf"
+    - "del /s /q"
+    - "format"
+    - "reg add"
+    - "reg delete"
+    - "install driver"
+    - "shutdown /s"
+  
+  # Приоритеты (CPU/GPU мониторинг)
+  performance:
+    max_cpu_percent: 80
+    max_gpu_percent: 90
+    pause_on_high_load: true
+    hysteresis_seconds: 10  # ✅ Задержка перед переключением режима (гистерезис)
+    average_window: 5       # ✅ Количество замеров для усреднения
+
+# Vision / OCR
+vision:
+  enabled: true
+  ocr_engine: "easyocr"  # или "tesseract"
+  scan_interval: 2.0  # секунд между сканированиями
+  only_on_request: true  # true = только по запросу
+  
+  easyocr:
+    languages: ["ru", "en"]
+    gpu: true
+  
+  tesseract:
+    path: "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+
+# Indexer (Файлы + Железо)
+indexer:
+  enabled: true
+  scan_interval: 300  # секунд (5 минут)
+  
+  paths:
+    - "C:\\"
+    - "D:\\"
+  
+  exclude:
+    - "Windows"
+    - "Program Files"
+    - "$Recycle.Bin"
+  
+  extensions:
+    - ".exe"
+    - ".py"
+    - ".js"
+    - ".cpp"
+    - ".cs"
+    - ".java"
+  
+  hardware_monitor:
+    enabled: true
+    interval: 10  # секунд
+    log_temperatures: true
+
+# Telegram (MTProto)
+telegram:
+  enabled: false  # Включить после настройки
+  api_id: ""  # ⚠️ ЗАМЕНИ НА СВОЁ ЧИСЛО (без кавычек!): https://my.telegram.org
+  api_hash: ""  # ⚠️ ЗАМЕНИ НА СВОЙ HASH
+  phone: "+"  # ⚠️ ЗАМЕНИ НА СВОЙ НОМЕР
+  session_name: "mono_jarvis"
+
+  # 🔥 ПРИМЕРЫ контактов (удалите и добавьте свои)
+  # contacts:
+  #   - name: "Имя"
+  #     aliases: ["псевдоним1", "псевдоним2"]
+
+# Web Automation (Playwright)
+web:
+  enabled: true
+  headless: true
+  browser: "chromium"
+  timeout: 30000  # ms
+  
+  downloads:
+    path: "data/downloads"
+    auto_accept: true
+
+# Memory (RAG + SQLite)
+memory:
+  enabled: true
+  db_path: "data/memory.db"
+  max_context_messages: 20
+  long_term_storage: true
+
+# Logging
+logging:
+  level: "INFO"
+  file: "data/logs/jarvis.log"
+  rotation: "1 day"
+  retention: "30 days"
+
+# Performance Optimization
+optimization:
+  async_everywhere: true
+  cache_enabled: true
+  cache_ttl: 300
+  
+  # Ограничения ресурсов
+  resource_limits:
+    max_ram_mb: 2048
+    max_gpu_memory_mb: 3072
+    max_cpu_percent: 80

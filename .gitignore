@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+
+# Logs
+data/logs/
+*.log
+
+# Database
+data/*.db
+data/indexer.db
+data/memory.db
+
+# Telegram sessions
+*.session
+*.session-journal
+
+# Downloads
+data/downloads/
+
+# Temp files
+*.tmp
+*.temp
+*.mp3
+*.png
+*.jpg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Config (секреты)
+config/config.local.yaml
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Vosk model (скачивается отдельно)
+model/
+
+# 🔒 Secrets & Credentials
+*.pem
+*.key
+secrets/
+credentials/

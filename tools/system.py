@@ -1523,9 +1523,13 @@ Tool САМ найдет файл по всему ПК.
             "path": {
                 "type": "string",
                 "description": "ИМЯ файла (например 'отчет3.docx', 'змея.py') ИЛИ папка (документы, загрузки, рабочий стол)"
+            },
+            "file_name": {
+                "type": "string",
+                "description": "Алиас для path. ИМЯ файла (например 'пока6', 'отчет3.docx')"
             }
         },
-        "required": ["path"]
+        "required": []
     }
 
     # Стандартные пути
@@ -1538,8 +1542,23 @@ Tool САМ найдет файл по всему ПК.
         'музыка': os.path.join(os.path.expanduser("~"), "Music"),
     }
 
-    async def execute(self, path: str) -> Dict:
-        """Открыть файл/папку"""
+    async def execute(self, path: str = None, file_name: str = None) -> Dict:
+        """Открыть файл/папку
+        
+        Args:
+            path: Имя файла или путь
+            file_name: Алиас для path (для совместимости с LLM)
+        """
+        # 🔥 ОБРАБОТКА АЛИАСОВ: LLM может передать file_name вместо path
+        if path is None and file_name is not None:
+            path = file_name
+            await self._log(f"🔄 LLM передал file_name, конвертирую в path: {path}")
+        elif path is None and file_name is None:
+            return {"error": "Укажите path или file_name"}
+        
+        # Очищаем path от лишних пробелов
+        path = path.strip()
+        
         try:
             path_lower = path.lower()
             original_path = path
@@ -2838,13 +2857,13 @@ class NavigateExplorerTool(BaseTool):
     """Перейт�� в папку в проводнике"""
 
     name = "navigate_explorer"
-    description = "Перейти в указанную папку или раздел в активном окне проводника (Документы, Изображения, Диск C, Диск D, Загрузки, Рабочий стол и т.д.)"
+    description = "Перейти в указанную папку или раздел в активном окне проводника (Документы, Изображения, Диск C, Диск D, Загрузки, Рабочий стол, Видео, Музыка и т.д.)"
     category = "system"
     # 🔥 Ключевые слова для фильтрации
-    keywords = ["открой папку", "перейди в папку", "navigate explorer", "открой документы"]
+    keywords = ["открой папку", "перейди в папку", "navigate explorer", "открой документы", "перейди в видео", "открой видео", "проводник папка"]
 
     # 🔥 Примеры для промпта
-    examples = [{"request": "открой документы", "plan": {'tool': 'navigate_explorer', 'params': {'folder': 'Documents'}}}, {"request": "открой папку Загрузки", "plan": {'tool': 'navigate_explorer', 'params': {'folder': 'Downloads'}}}]
+    examples = [{"request": "открой документы", "plan": {'tool': 'navigate_explorer', 'params': {'folder': 'Documents'}}}, {"request": "открой папку Загрузки", "plan": {'tool': 'navigate_explorer', 'params': {'folder': 'Downloads'}}}, {"request": "перейди в видео", "plan": {'tool': 'navigate_explorer', 'params': {'folder': 'Видео'}}}]
 
 
     parameters = {

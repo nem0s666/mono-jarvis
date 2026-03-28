@@ -1300,6 +1300,16 @@ class AgentPlanner:
                     # Для input_action НЕ передаём контекст автоматически
                     # (чтобы избежать передачи лишних параметров)
 
+            # 🔥 АВТО-МАППИНГ ПАРАМЕТРОВ: исправляем частые ошибки LLM
+            # open_file: file_name → path
+            if tool_name == 'open_file' and 'file_name' in params and 'path' not in params:
+                params['path'] = params['file_name']
+                logger.info(f"   🔄 Авто-маппинг: file_name → path для open_file")
+            # chrome_tabs: tab_index → index (если нужно)
+            if tool_name == 'chrome_tabs' and 'tab_index' in params and 'index' not in params:
+                params['index'] = params['tab_index']
+                logger.info(f"   🔄 Авто-маппинг: tab_index → index для chrome_tabs")
+
             # Фильтруем параметры: оставляем только ожидаемые инструментом
             if hasattr(tool, 'expected_params') and tool.expected_params:
                 filtered_params = {k: v for k, v in params.items() if k in tool.expected_params}
